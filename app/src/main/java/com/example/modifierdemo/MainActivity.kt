@@ -17,6 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,12 +42,18 @@ fun DemoScreen(modifier: Modifier = Modifier) {
 
     Text(
         text = "Hello Compose",
-        modifier = mymodifier,
+        mymodifier,
         fontSize = 40.sp,
         fontWeight = FontWeight.Bold
     )
 }
-
+@Composable
+fun CustomImage(image: Int) {
+    Image(
+        painter = painterResource(image),
+        contentDescription = null
+    )
+}
 @Composable
 fun ModifierDemoTheme(
     content: @Composable () -> Unit
