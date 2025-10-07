@@ -19,7 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
-
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.*
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,15 +38,22 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun DemoScreen(modifier: Modifier = Modifier) {
     val mymodifier = modifier
-        .padding(all = 10.dp)
         .border(width = 2.dp, color = Color.Black)
-
+        .padding(all = 10.dp)
+    Column(
+        modifier =Modifier.padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
     Text(
         text = "Hello Compose",
-        mymodifier,
+        modifier = mymodifier,
         fontSize = 40.sp,
         fontWeight = FontWeight.Bold
     )
+        Spacer(Modifier.height(16.dp))
+        CustomImage(R.drawable.vacation, )
+    }
 }
 @Composable
 fun CustomImage(image: Int, modifier: Modifier= Modifier) {
