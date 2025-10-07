@@ -44,6 +44,8 @@ fun DemoScreen(modifier: Modifier = Modifier) {
     val mymodifier = modifier
         .border(width = 2.dp, color = Color.Black)
         .padding(all = 10.dp)
+    val secondModifier = Modifier.height(100.dp)
+    val combinedModifier=mymodifier.then(secondModifier)
     Column(
         modifier =Modifier.padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -51,7 +53,7 @@ fun DemoScreen(modifier: Modifier = Modifier) {
     ) {
     Text(
         text = "Hello Compose",
-        modifier = mymodifier,
+        modifier = combinedModifier,
         fontSize = 40.sp,
         fontWeight = FontWeight.Bold
     )
